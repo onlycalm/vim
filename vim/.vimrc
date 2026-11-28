@@ -118,6 +118,7 @@ Plug 'github/copilot.vim'                                     " Copilot插件。
 Plug 'Eliot00/git-lens.vim'                                   " 显示当前行git blame。
 Plug 'puremourning/vimspector'                                " Debug调试。
 Plug 'liuchengxu/vim-clap', { 'do': ':Clap install-binary!' } " 字符查找。
+Plug 'onlycalm/pixelsaver'                                    " Vim 像素屏保。
 " Coc plugin.
 " neoclide/coc-snippets                                       " 自定义代码块补全。
 call plug#end()
@@ -725,3 +726,26 @@ let g:vimspector_sign_priority = {
   \    'vimspectorPC':          999,
   \    'vimspectorPCBP':        999,
   \ }
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" onlycalm/pixelsaver
+" 开启自动触发；设为 0 则只能手动预览
+let g:pixelsaver_enable = 1
+" 空闲 5 分钟后进入屏保
+let g:pixelsaver_idle_ms = 5 * 60 * 1000
+" 帧率
+let g:pixelsaver_fps = 15
+" 自动触发时的候选动画（内置像素动画 + 外部动画）
+let g:pixelsaver_animations = ['asciiquarium']
+" 屏保内动画轮换间隔，0 表示不轮换
+let g:pixelsaver_cycle_ms = 0
+" 强制自动触发只使用这些动画（可混合内置与外部）；为空时使用候选列表
+let g:pixelsaver_auto_animations = []
+" 外部动画：名字 -> 命令参数列表；未安装的程序会自动跳过
+let g:pixelsaver_external_animations = {
+      \ 'asciiquarium': ['asciiquarium'],
+      \ 'cbonsai': ['cbonsai', '-S'],
+      \ 'staticfx': ['staticfx', 'play', '--auto', '20',
+      \              '--no-save', '--256'],
+      \ }
+
