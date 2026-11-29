@@ -565,8 +565,8 @@ inoremap <expr><S-TAB> coc#pum#visible() ? coc#pum#prev(1) : "\<C-h>"
 inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm()
             \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
 
-" 映射快捷键以在浮动窗口中显示定义
-nnoremap <silent> D :call CocAction('doHover')<CR>
+" 普通模式下，光标置于函数名或宏名上，在浮动窗口显示其签名、注释或宏定义。
+nnoremap <silent> di :call CocActionAsync('doHover')<CR>
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " mhinz/vim-signify
@@ -748,4 +748,3 @@ let g:pixelsaver_external_animations = {
       \ 'staticfx': ['staticfx', 'play', '--auto', '20',
       \              '--no-save', '--256'],
       \ }
-
